@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 // The font variable sits on <html>: the Dashboard shell tokens live on :root and read it from there.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
+const SOCIAL_CARD = socialCard("https://real-estate.bookchaowalit.com");
+
 export const metadata: Metadata = {
   title: "Rental Yield | Bookchaowalit",
   description: "Compare gross rental yield and payback for four sample Bangkok listings, and move the down payment. Synthetic data, not advice.",
+  openGraph: { type: "website", url: "/", title: "Rental Yield | Bookchaowalit", description: "Compare gross rental yield and payback for four sample Bangkok listings, and move the down payment. Synthetic data, not advice.", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   metadataBase: new URL("https://real-estate.bookchaowalit.com"),
 };
 
