@@ -17,7 +17,7 @@ side by side.
 
 1. The index lists four sample records with their gross yield; selecting one shows price, rent, area, a field note
    and a yield bar.
-2. The down-payment slider (10-80% in 5% steps) updates initial cash, annual gross rent and gross payback.
+2. The down-payment slider (10-80% in 5% steps) updates initial cash, annual gross rent and payback before loans (initial cash ÷ annual gross rent; loan repayments are not counted, so payback with a loan is longer).
 3. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)

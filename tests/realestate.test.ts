@@ -28,6 +28,13 @@ describe("computeMetrics", () => {
     expect(m.payback).toBe(3);
   });
 
+  it("matches a hand-checked figure for the North Pier sample at 30% down", () => {
+    // 3,250,000 × 30% = 975,000 cash; 18,500 × 12 = 222,000 rent a year; 975,000 ÷ 222,000 = 4.3919 years.
+    const m = computeMetrics(findListing("river"), 30);
+    expect([m.cash, m.gross]).toEqual([975_000, 222_000]);
+    expect(m.payback).toBeCloseTo(4.3919, 4);
+  });
+
   it("reports an infinite payback when there is no rent", () => {
     expect(computeMetrics({ price: 1_000_000, rent: 0 }, 20).payback).toBe(Infinity);
   });

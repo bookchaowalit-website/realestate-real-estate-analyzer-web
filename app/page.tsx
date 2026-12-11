@@ -103,7 +103,7 @@ export default function Home() {
           <Stat label="Asking price" value={exactMoney.format(selected.price)} note={`${selected.area} m²`} />
           <Stat label="Monthly rent" value={exactMoney.format(selected.rent)} note="before any costs" />
           <Stat label="Gross yield" value={`${metrics.yieldRate.toFixed(2)}%`} note="yearly rent ÷ price" />
-          <Stat label="Gross payback" value={metrics.payback.toFixed(1)} unit="yrs" note={`on ${downPayment}% down`} />
+          <Stat label="Payback before loans" value={metrics.payback.toFixed(1)} unit="yrs" note={`on ${downPayment}% down`} />
         </ul>
 
         <div className="ds-grid">
@@ -114,9 +114,14 @@ export default function Home() {
                 <p>Gross yield; the bar is full at {YIELD_BAR_FULL}%</p>
               </div>
               {!adding && (
-                <button ref={addButton} type="button" className="ds-button" aria-expanded={false} aria-controls="add-listing" onClick={openForm}>
-                  Add your listing
-                </button>
+                <div className="re-add-slot">
+                  <button ref={addButton} type="button" className="ds-button" aria-expanded={false} aria-controls="add-listing" onClick={openForm}>
+                    Add your listing
+                  </button>
+                  {own.listings.length === 0 && (
+                    <p className="re-empty">No listings of your own yet. Add one with its price, rent and area to compare it with the samples.</p>
+                  )}
+                </div>
               )}
             </div>
             <ul className="ds-rows">
@@ -128,16 +133,19 @@ export default function Home() {
                     <span className="ds-row-value">{grossYield(listing).toFixed(1)}%</span>
                     <span className="ds-meter" aria-hidden="true"><span style={{ width: `${yieldBarWidth(grossYield(listing))}%` }} /></span>
                   </button>
+                  {/* The selection's own details sit under its row, so they read as one item (on phones too). */}
+                  {listing.id === selected.id && (
+                    <div className="ds-callout re-detail">
+                      <span>{listing.district} · {listing.type} · {listing.area} m². {listing.note}</span>
+                      {listing.own && <span><button type="button" className="ds-plain" onClick={remove}>Remove this listing</button></span>}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
-            {own.listings.length === 0 && !adding && (
-              <p className="re-empty">No listings of your own yet. Add one with its price, rent and area to compare it with the samples.</p>
-            )}
             {own.saveFailed && (
               <p className="re-error" role="status">This browser would not save your listings, so they last only until you leave the page.</p>
             )}
-
             {adding && (
               <form ref={form} id="add-listing" className="ds-form re-add" aria-labelledby="add-heading" noValidate onSubmit={submit}>
                 <h3 id="add-heading">Add your listing</h3>
@@ -168,12 +176,6 @@ export default function Home() {
               </form>
             )}
 
-            {/* Under the list, so on phones the selection's details appear right where it was picked. */}
-            <div className="ds-callout">
-              <strong>{selected.name}</strong>
-              <span>{selected.district} · {selected.type} · {selected.area} m². {selected.note}</span>
-              {selected.own && <span><button type="button" className="ds-plain" onClick={remove}>Remove this listing</button></span>}
-            </div>
             <p className="ds-sr" aria-live="polite">{announcement}</p>
           </section>
 
@@ -181,7 +183,7 @@ export default function Home() {
             <div className="ds-panel-head">
               <div>
                 <h2 id="scenario-heading">Down payment</h2>
-                <p>How long your first cash takes to come back as gross rent</p>
+                <p>How long your first cash takes to come back as rent. Loan repayments are not counted, so with a loan the payback is longer.</p>
               </div>
             </div>
             <div className="ds-form">
@@ -218,7 +220,7 @@ export default function Home() {
               <ul className="ds-rows">
                 <li className="ds-row"><span className="ds-row-name">Initial cash</span><span className="ds-row-detail">{downPayment}% of {exactMoney.format(selected.price)}</span><span className="ds-row-value">{money.format(metrics.cash)}</span></li>
                 <li className="ds-row"><span className="ds-row-name">Annual gross rent</span><span className="ds-row-detail">{exactMoney.format(selected.rent)} × 12</span><span className="ds-row-value">{money.format(metrics.gross)}</span></li>
-                <li className="ds-row"><span className="ds-row-name">Gross payback</span><span className="ds-row-detail">initial cash ÷ annual gross rent</span><span className="ds-row-value">{metrics.payback.toFixed(1)} yrs</span></li>
+                <li className="ds-row"><span className="ds-row-name">Payback before loans</span><span className="ds-row-detail">initial cash ÷ annual gross rent</span><span className="ds-row-value">{metrics.payback.toFixed(1)} yrs</span></li>
               </ul>
             </div>
           </section>

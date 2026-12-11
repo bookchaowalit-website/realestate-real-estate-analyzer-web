@@ -2,7 +2,7 @@
 
 A client-only page over four hard-coded, synthetic listings, built on the Dashboard shell (see `DASHBOARD.md`). Pick a listing to see its asking price,
 monthly rent and gross yield (annual rent / price), and move a down-payment slider (10-80%) to see initial cash,
-annual gross rent and gross payback in years.
+annual gross rent and payback in years before loan payments.
 
 Live: https://real-estate.bookchaowalit.com (Vercel builds every push to `main`, see `PRODUCT.md`).
 
