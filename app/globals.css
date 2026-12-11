@@ -8,6 +8,11 @@ html, body { margin: 0; background: var(--ds-bg); }
 .re-error { margin: 0; color: var(--ds-red); font-size: 13px; font-weight: 600; }
 .ds-input[aria-invalid="true"] { border: 2px solid var(--ds-red); }
 .re-empty { margin: 12px 0 0; color: var(--ds-muted); font-size: 14px; line-height: 1.5; }
+/* The add button and the empty-state line share one column at the panel head's right, the line under the button. */
+.re-add-slot { display: grid; justify-items: end; gap: 8px; max-width: 22rem; }
+.re-add-slot .re-empty { margin: 0; justify-self: stretch; text-align: left; }
+/* The selection's details under its row: attached to it, not a second block with its own top margin. */
+.re-detail { margin: 0 0 8px; }
 .re-add { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ds-line); }
 .re-add h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .re-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

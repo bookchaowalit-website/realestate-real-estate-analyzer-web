@@ -44,7 +44,7 @@ afterEach(() => {
 describe("rental yield page", () => {
   it("opens on North Pier Residence at 30% down", () => {
     expect(host.querySelector("h1")?.textContent).toBe("Rental yield");
-    expect(stats()).toEqual(["Asking price฿3,250,00034 m²", "Monthly rent฿18,500before any costs", "Gross yield6.83%yearly rent ÷ price", "Gross payback4.4yrson 30% down"]);
+    expect(stats()).toEqual(["Asking price฿3,250,00034 m²", "Monthly rent฿18,500before any costs", "Gross yield6.83%yearly rent ÷ price", "Payback before loans4.4yrson 30% down"]);
     expect(button("North Pier Residence").getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelector(".ds-pill")?.textContent).toBe("Sample data");
     expect(host.textContent).toContain("Not broker or investment advice");
@@ -61,22 +61,27 @@ describe("rental yield page", () => {
     expect(button("Market Court").getAttribute("aria-pressed")).toBe("true");
     expect(stats()[0]).toBe("Asking price฿6,750,000124 m²");
     expect(stats()[2]).toBe("Gross yield6.40%yearly rent ÷ price");
-    expect(host.querySelector(".ds-callout")?.textContent).toContain("Commercial frontage; higher upkeep.");
-    // The details sit under the listings (not above them in the down-payment panel), with the key figures.
-    const callout = host.querySelector("#listings-heading")?.closest("section")?.querySelector(".ds-callout");
-    const rows = callout?.parentElement?.querySelector(".ds-rows");
-    expect(rows && callout && rows.compareDocumentPosition(callout) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // The callout no longer repeats the payback, and it is not a live region (the down payment would re-read it).
-    expect(callout?.textContent).not.toContain("payback");
-    expect(callout?.hasAttribute("aria-live")).toBe(false);
+    // Only one detail block, and it sits inside the selected row's item, right under its row button.
+    const details = host.querySelectorAll(".ds-callout");
+    expect(details).toHaveLength(1);
+    const item = button("Market Court").closest("li");
+    expect(item?.querySelector(".ds-callout")).toBe(details[0]);
+    expect(details[0].textContent).toContain("Commercial frontage; higher upkeep.");
+    expect(details[0].textContent).not.toContain("Market Court");
+    expect(details[0].textContent).toContain("124 m²");
+    // The detail does not repeat the payback, is not a live region (the down payment would re-read it), and is not in the down-payment panel.
+    expect(details[0].textContent).not.toContain("payback");
+    expect(details[0].hasAttribute("aria-live")).toBe(false);
     expect(host.querySelector("#scenario-heading")?.closest("section")?.querySelector(".ds-callout")).toBeNull();
+    // Other rows carry no detail.
+    expect(button("North Pier Residence").closest("li")?.querySelector(".ds-callout")).toBeNull();
   });
 
   it("moves the down payment and the payback follows", () => {
     slide(50);
     expect(host.querySelector(".ds-field-row output")?.textContent).toBe("50%");
     expect(box().value).toBe("50");
-    expect(stats()[3]).toBe("Gross payback7.3yrson 50% down");
+    expect(stats()[3]).toBe("Payback before loans7.3yrson 50% down");
     expect(text(scenario(".ds-rows .ds-row-value"))).toBe("฿1,625,000");
   });
 
@@ -95,10 +100,10 @@ describe("rental yield page", () => {
     setValue(box(), "60");
     expect(range().value).toBe("60");
     expect(host.querySelector("output")?.textContent).toBe("60%");
-    expect(stats()[3]).toBe("Gross payback8.8yrson 60% down");
+    expect(stats()[3]).toBe("Payback before loans8.8yrson 60% down");
     setValue(box(), "33");
     expect(range().value).toBe("33");
-    expect(stats()[3]).toBe("Gross payback4.8yrson 33% down");
+    expect(stats()[3]).toBe("Payback before loans4.8yrson 33% down");
     setValue(box(), "33.6");
     blur(box());
     expect(range().value).toBe("34");
@@ -122,14 +127,14 @@ describe("rental yield page", () => {
 
   it("commits a typed down payment on Enter, rounded like on blur, and every figure follows", () => {
     setValue(box(), "34.7");
-    expect(stats()[3]).toBe("Gross payback4.4yrson 30% down");
+    expect(stats()[3]).toBe("Payback before loans4.4yrson 30% down");
     key(box(), "a");
     expect(box().value).toBe("34.7");
     key(box(), "Enter");
     expect(box().value).toBe("35");
     expect(range().value).toBe("35");
     expect(host.querySelector("output")?.textContent).toBe("35%");
-    expect(stats()[3]).toBe("Gross payback5.1yrson 35% down");
+    expect(stats()[3]).toBe("Payback before loans5.1yrson 35% down");
     expect(scenario(".ds-rows .ds-row-detail")?.textContent).toBe("35% of ฿3,250,000");
     setValue(box(), "");
     key(box(), "Enter");
@@ -165,7 +170,11 @@ describe("rental yield page", () => {
   });
 
   it("shows an empty state, then checks and adds a listing of your own", () => {
-    expect(host.querySelector(".re-empty")?.textContent).toContain("No listings of your own yet");
+    // The empty-state line sits under the add button, not in the middle of the list.
+    const empty = host.querySelector(".re-empty");
+    expect(empty?.textContent).toContain("No listings of your own yet");
+    expect(empty?.parentElement?.querySelector("button")?.textContent).toBe("Add your listing");
+    expect(button("Add your listing").compareDocumentPosition(empty!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     press(button("Add your listing"));
     expect(host.querySelector(".re-empty")).toBeNull();
     submit();
