@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
 
 // The font variable sits on <html>: the Dashboard shell tokens live on :root and read it from there.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Thai glyphs (the baht sign and the Thai words) come from a self-hosted Noto Sans Thai, not a system fallback.
+const notoThai = Noto_Sans_Thai({ variable: "--font-thai", subsets: ["thai", "latin"], display: "swap" });
 
 const SOCIAL_CARD = socialCard("https://real-estate.bookchaowalit.com");
 
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={geistSans.variable}>
+    <html lang="en" className={`${geistSans.variable} ${notoThai.variable}`}>
       <body>{children}</body>
     </html>
   );

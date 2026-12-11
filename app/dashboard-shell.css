@@ -40,7 +40,7 @@
   --ds-grey: #515154; --ds-grey-bg: #ececf0;
   --ds-red: #b3261e; --ds-red-bg: #fde8e6;
   --ds-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 6%);
-  --ds-font: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ds-font: var(--font-thai), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -54,6 +54,7 @@
 }
 
 .ds { min-height: 100vh; background: var(--ds-bg); color: var(--ds-fg); font-family: var(--ds-font); -webkit-font-smoothing: antialiased; }
+.ds [lang="th"] { letter-spacing: 0; }
 .ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
 :where(.ds) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 :where(.ds) :focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 2px; }
