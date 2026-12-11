@@ -1,0 +1,103 @@
+/*
+ * Architect's blueprint (2026-12-11, DESIGN.md): this app's own look on top of the shared Dashboard shell.
+ * One theme in light and dark alike: a drawing sheet in deep blueprint blue with a fine grid, white linework,
+ * Space Grotesk for words, JetBrains Mono for figures, and a brick accent for the one filled button and the selection.
+ * Signature: dimension lines (|<-->|) drawn over the key figures in the stat tiles.
+ *
+ * Contrast (checked): --ds-fg on --ds-bg 11.8:1, on --ds-surface 13.3:1; --ds-muted on bg 7.5:1 (6.2:1 on a grid
+ * line), on surface 8.4:1; links (--ds-accent) on surface 8.2:1, on a selected row 5.7:1; button text on brick 6.6:1,
+ * brick on bg 5.2:1; share bar on its track 7.6:1; field edges on surface 6.4:1; panel edges on bg 4.7:1;
+ * focus ring (#ffd166) on bg 8.8:1, on surface 9.9:1.
+ */
+:root {
+  --re-brick: #f08a63;
+  --re-edge: #7f9fd0;
+  --re-grid-minor: rgb(255 255 255 / 6%);
+  --re-grid-major: rgb(255 255 255 / 12%);
+  --ds-bg: #0c3263;
+  --ds-surface: #0a2a55;
+  --ds-fg: #f3f7ff;
+  --ds-muted: #b7c8e6;
+  --ds-line: #3f679e;
+  --ds-hover: rgb(255 255 255 / 8%);
+  --ds-selected: #14427e;
+  --ds-accent: #ffb38a;
+  --ds-chart: #e9f1ff;
+  --ds-chart-fill: rgb(233 241 255 / 12%);
+  --ds-focus: #ffd166;
+  --ds-on-accent: #0a1f40;
+  --ds-field-line: #8fb0e0;
+  --ds-chart-grid: #8fb0e0;
+  --ds-meter-track-selected: #0a2a55;
+  --ds-green: #8ee6a8; --ds-green-bg: #0f3d3a;
+  --ds-amber: #ffd166; --ds-amber-bg: #3a3420;
+  --ds-grey: #e3ecfa; --ds-grey-bg: #1d4c88;
+  --ds-red: #ffab96; --ds-red-bg: #4a2630;
+  --ds-shadow: none;
+  --ds-font: var(--font-space), var(--font-thai), "Segoe UI", sans-serif;
+  --re-mono: var(--font-mono), var(--font-thai), ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+}
+
+/* The drawing sheet: a minor grid every 16px and a major one every 80px. */
+.ds {
+  background-color: var(--ds-bg);
+  background-image:
+    linear-gradient(var(--re-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--re-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--re-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--re-grid-minor) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+/* Top bar as the sheet's title strip. */
+.ds-top { border-bottom: 2px solid var(--re-edge); background: color-mix(in srgb, var(--ds-bg) 94%, transparent); }
+.ds-brand { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ds-brand small { font-family: var(--re-mono); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.ds-top nav a { color: var(--ds-fg); border-radius: 2px; text-decoration: underline; text-decoration-color: var(--re-brick); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+.ds-head h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; letter-spacing: -.01em; }
+.ds-head h1::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 10px; background: var(--re-brick); }
+
+/* Panels and tiles are outlined drawings, square-cornered, with no shadow. */
+.ds-panel, .ds-stat { border: 1.5px solid var(--re-edge); border-radius: 2px; }
+.ds-panel-head h2 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ds-callout { border-radius: 2px; border-left: 3px solid var(--re-edge); background: rgb(255 255 255 / 5%); }
+.ds-row { border-radius: 2px; }
+.ds-row[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--re-brick); }
+.ds-meter { height: 6px; border-radius: 0; }
+.ds-meter span { border-radius: 0; }
+.ds-pill { border-radius: 2px; font-family: var(--re-mono); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.ds-input { border-radius: 2px; background: #08224a; }
+.ds-range { accent-color: var(--re-brick); }
+.ds-button { border-radius: 2px; background: var(--re-brick); letter-spacing: .02em; }
+.ds-plain { border-radius: 2px; }
+.ds-foot { border-top: 2px solid var(--re-edge); }
+.ds-foot a { color: var(--ds-muted); }
+
+/* Figures in mono, so the columns of numbers line up like a schedule on a drawing. */
+.ds-stat-value, .ds-row-value, .ds-field-row b, .ds-input, .ds-stat-note { font-family: var(--re-mono); }
+.ds-stat-value { font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.ds-stat-label { letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+
+/* Signature: a dimension line over each key figure, end ticks and a thin rule, as an architect marks a length. */
+.ds-stat-value { position: relative; padding-top: 14px; }
+.ds-stat-value::before {
+  content: ""; position: absolute; top: 2px; left: 0; right: 0; height: 9px;
+  border-inline: 1.5px solid var(--re-brick);
+  background: linear-gradient(var(--re-brick), var(--re-brick)) center / 100% 1.5px no-repeat;
+}
+/* Phones: the tiles turn into one grouped card; give it the drawing edge too. */
+@media (max-width: 560px) {
+  .ds-brand { font-size: 14px; letter-spacing: .03em; }
+  .ds-top nav a { padding: 0 4px; }
+  .ds-stats { border: 1.5px solid var(--re-edge); border-radius: 2px; }
+  .ds-stat { border: 0; }
+  .ds-stat + .ds-stat { border-top: 1px solid var(--ds-line); }
+  .ds-stat-label { font-size: 13px; }
+  .ds-stat-value { font-size: 22px; }
+}
+@media (forced-colors: active) {
+  .ds-stat-value::before { border-color: CanvasText; background: linear-gradient(CanvasText, CanvasText) center / 100% 1px no-repeat; forced-color-adjust: none; }
+  .ds-head h1::after { background: CanvasText; forced-color-adjust: none; }
+}
