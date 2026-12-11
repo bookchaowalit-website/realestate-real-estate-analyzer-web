@@ -95,13 +95,13 @@ export default function Home() {
         <div className="ds-head">
           <div>
             <h1>Rental yield</h1>
-            <p>{selected.name} · gross figures in Thai baht (฿) {selected.own ? <Pill tone="grey">Your figures</Pill> : <Pill tone="grey">Sample data</Pill>}</p>
+            <p>{selected.name} · gross figures in Thai baht (<span lang="th">฿</span>) {selected.own ? <Pill tone="grey">Your figures</Pill> : <Pill tone="grey">Sample data</Pill>}</p>
           </div>
         </div>
 
         <ul className="ds-stats" aria-label={`${selected.name} at a glance`}>
-          <Stat label="Asking price" value={exactMoney.format(selected.price)} note={`${selected.area} m²`} />
-          <Stat label="Monthly rent" value={exactMoney.format(selected.rent)} note="before any costs" />
+          <Stat label="Asking price" value={<span lang="th">{exactMoney.format(selected.price)}</span>} note={`${selected.area} m²`} />
+          <Stat label="Monthly rent" value={<span lang="th">{exactMoney.format(selected.rent)}</span>} note="before any costs" />
           <Stat label="Gross yield" value={`${metrics.yieldRate.toFixed(2)}%`} note="yearly rent ÷ price" />
           <Stat label="Payback before loans" value={metrics.payback.toFixed(1)} unit="yrs" note={`on ${downPayment}% down`} />
         </ul>
@@ -218,8 +218,8 @@ export default function Home() {
                 <span id="down-payment-hint" className="re-hint">{adjusted ?? `Any whole number from ${DOWN_PAYMENT.min} to ${DOWN_PAYMENT.max}.`}</span>
               </div>
               <ul className="ds-rows">
-                <li className="ds-row"><span className="ds-row-name">Initial cash</span><span className="ds-row-detail">{downPayment}% of {exactMoney.format(selected.price)}</span><span className="ds-row-value">{money.format(metrics.cash)}</span></li>
-                <li className="ds-row"><span className="ds-row-name">Annual gross rent</span><span className="ds-row-detail">{exactMoney.format(selected.rent)} × 12</span><span className="ds-row-value">{money.format(metrics.gross)}</span></li>
+                <li className="ds-row"><span className="ds-row-name">Initial cash</span><span className="ds-row-detail">{downPayment}% of <span lang="th">{exactMoney.format(selected.price)}</span></span><span className="ds-row-value"><span lang="th">{money.format(metrics.cash)}</span></span></li>
+                <li className="ds-row"><span className="ds-row-name">Annual gross rent</span><span className="ds-row-detail"><span lang="th">{exactMoney.format(selected.rent)}</span> × 12</span><span className="ds-row-value"><span lang="th">{money.format(metrics.gross)}</span></span></li>
                 <li className="ds-row"><span className="ds-row-name">Payback before loans</span><span className="ds-row-detail">initial cash ÷ annual gross rent</span><span className="ds-row-value">{metrics.payback.toFixed(1)} yrs</span></li>
               </ul>
             </div>
