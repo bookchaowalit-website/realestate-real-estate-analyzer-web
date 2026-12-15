@@ -213,6 +213,7 @@ textarea.ds-input { min-height: 220px; resize: vertical; font-family: var(--font
 .ds-note { margin: 0; color: var(--ds-muted); font-size: 14px; line-height: 1.6; }
 .ds-foot { display: flex; flex-wrap: wrap; gap: 0 16px; width: min(1120px, 100%); margin: 0 auto; padding: 8px clamp(16px, 4vw, 32px) 32px; border-top: 1px solid var(--ds-line); font-size: 14px; }
 .ds-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--ds-muted); text-decoration: none; }
+.ds-back { display: inline-flex; align-items: center; min-height: 44px; }
 .ds-foot a:hover { color: var(--ds-fg); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 899px) {
