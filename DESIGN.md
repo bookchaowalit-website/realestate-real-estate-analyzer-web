@@ -1,11 +1,12 @@
 # Design
 
-**Identity (2026-12-11): an architect's blueprint.** A drawing sheet in deep blueprint blue with a fine grid,
-white linework, square outlined panels, a brick accent, and dimension lines over the key figures.
+**Identity (2026-12-11): an architect's blueprint.** A drawing sheet with a fine grid, square outlined panels,
+a brick accent, and dimension lines over the key figures. It follows the system theme: in light a drafting sheet
+(pale blue paper, navy ink), in dark the blueprint itself (deep blueprint blue, white linework).
 
 The page still uses the shared **Dashboard shell** for structure and behaviour ([`DASHBOARD.md`](DASHBOARD.md),
 `app/dashboard-shell.css`); this app's own look lives in `app/blueprint.css`, imported after the shell, which
-overrides the `--ds-*` tokens and the shapes. One theme for light and dark alike (`color-scheme: dark`).
+overrides the `--ds-*` tokens and the shapes for both themes (the shell's `color-scheme: light dark` stays).
 
 ## Fonts
 
@@ -15,18 +16,24 @@ overrides the `--ds-*` tokens and the shapes. One theme for light and dark alike
 
 ## Palette and contrast
 
-| Token | Value | Checked against |
-|---|---|---|
-| `--ds-bg` | `#0c3263` blueprint blue, grid lines 6% / 12% white every 16 / 80 px | — |
-| `--ds-surface` | `#0a2a55` panels and tiles | — |
-| `--ds-fg` | `#f3f7ff` | 11.8:1 on bg, 13.3:1 on surface |
-| `--ds-muted` | `#b7c8e6` | 7.5:1 on bg (6.2:1 on a grid line), 8.4:1 on surface |
-| `--ds-accent` | `#ffb38a` links | 8.2:1 on surface, 5.7:1 on a selected row |
-| `--re-brick` | `#f08a63` button fill, selection bar, slider, dimension lines | 5.2:1 on bg; button text `#0a1f40` on it 6.6:1 |
-| `--ds-chart` | `#e9f1ff` share bars | 7.6:1 on their track `#1d4c88` |
-| `--re-edge` | `#7f9fd0` panel outlines | 4.7:1 on bg |
-| `--ds-field-line` | `#8fb0e0` input edges | 6.4:1 on surface |
-| `--ds-focus` | `#ffd166` 3px focus ring | 8.8:1 on bg, 9.9:1 on surface |
+Grid lines are opaque colours (minor every 16 px, major every 80 px), so crossings never stack into a stronger
+patch behind text.
+
+| Token | Light | Dark | Checked against (light / dark) |
+|---|---|---|---|
+| `--ds-bg` | `#eef3fb` | `#0c3263` | — |
+| grid minor / major | `#dfe8f6` / `#cddaf0` | `#1b3e6c` / `#294b76` | — |
+| `--ds-surface` panels and tiles | `#ffffff` | `#0a2a55` | — |
+| `--ds-fg` | `#0c2a55` | `#f3f7ff` | on bg 12.8:1 / 11.8:1, on surface 14.2:1 / 13.3:1 |
+| `--ds-muted` | `#465d85` | `#b7c8e6` | on bg 6.0:1 / 7.5:1, on a major grid line 4.7:1 / 5.3:1, on surface 6.6:1 / 8.4:1 |
+| `--ds-accent` links | `#a23a12` | `#ffb38a` | on surface 6.7:1 / 8.2:1, on a selected row 5.4:1 / 5.7:1 |
+| `--re-brick` button fill, selection bar, slider, dimension lines | `#a23a12` | `#f08a63` | on bg 6.0:1 / 5.2:1; button text on it 6.7:1 / 6.6:1 |
+| `--ds-chart` share bars | `#0c3263` | `#e9f1ff` | on their track 10.8:1 / 7.6:1 |
+| `--re-edge` panel outlines | `#4a6ea6` | `#7f9fd0` | on bg 4.6:1 / 4.7:1 |
+| `--ds-field-line` input edges | `#5a7bb0` | `#8fb0e0` | on surface 4.3:1 / 6.4:1 |
+| `--ds-focus` 3px focus ring | `#1257c9` | `#ffd166` | on bg 5.8:1 / 8.8:1, on surface 6.5:1 / 9.9:1 |
+
+Tone colours (green, amber, grey, red) are the shell's in light and blueprint-tinted in dark.
 
 ## Signature
 

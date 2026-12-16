@@ -1,42 +1,76 @@
 /*
  * Architect's blueprint (2026-12-11, DESIGN.md): this app's own look on top of the shared Dashboard shell.
- * One theme in light and dark alike: a drawing sheet in deep blueprint blue with a fine grid, white linework,
- * Space Grotesk for words, JetBrains Mono for figures, and a brick accent for the one filled button and the selection.
+ * Two sheets that follow the system theme, as the shell does: in light a drafting sheet (pale blue paper, navy
+ * ink), in dark the blueprint itself (deep blue, white linework). Both have a fine grid, Space Grotesk for words,
+ * JetBrains Mono for figures, and a brick accent for the one filled button and the selection.
  * Signature: dimension lines (|<-->|) drawn over the key figures in the stat tiles.
  *
- * Contrast (checked): --ds-fg on --ds-bg 11.8:1, on --ds-surface 13.3:1; --ds-muted on bg 7.5:1 (6.2:1 on a grid
- * line), on surface 8.4:1; links (--ds-accent) on surface 8.2:1, on a selected row 5.7:1; button text on brick 6.6:1,
- * brick on bg 5.2:1; share bar on its track 7.6:1; field edges on surface 6.4:1; panel edges on bg 4.7:1;
- * focus ring (#ffd166) on bg 8.8:1, on surface 9.9:1.
+ * The grid lines are opaque colours, so where lines cross the top one hides the rest: the strongest thing behind
+ * text is one major line, never a stack of them.
+ *
+ * Contrast (checked), light: --ds-fg on --ds-bg 12.8:1, on --ds-surface 14.2:1; --ds-muted on bg 6.0:1 (4.7:1 on a
+ * major grid line), on surface 6.6:1, on a selected row 5.3:1; links (--ds-accent) on surface 6.7:1, on a selected
+ * row 5.4:1; button text on brick 6.7:1, brick on bg 6.0:1; share bar on its track 10.8:1; field edges on surface
+ * 4.3:1; panel edges on bg 4.6:1; focus ring (#1257c9) on bg 5.8:1, on surface 6.5:1. Tone colours are the shell's.
+ * Dark: --ds-fg on --ds-bg 11.8:1, on --ds-surface 13.3:1; --ds-muted on bg 7.5:1 (5.3:1 on a major grid line), on
+ * surface 8.4:1; links on surface 8.2:1, on a selected row 5.7:1; button text on brick 6.6:1, brick on bg 5.2:1;
+ * share bar on its track 7.6:1; field edges on surface 6.4:1; panel edges on bg 4.7:1; focus ring (#ffd166) on bg
+ * 8.8:1, on surface 9.9:1.
  */
 :root {
-  --re-brick: #f08a63;
-  --re-edge: #7f9fd0;
-  --re-grid-minor: rgb(255 255 255 / 6%);
-  --re-grid-major: rgb(255 255 255 / 12%);
-  --ds-bg: #0c3263;
-  --ds-surface: #0a2a55;
-  --ds-fg: #f3f7ff;
-  --ds-muted: #b7c8e6;
-  --ds-line: #3f679e;
-  --ds-hover: rgb(255 255 255 / 8%);
-  --ds-selected: #14427e;
-  --ds-accent: #ffb38a;
-  --ds-chart: #e9f1ff;
-  --ds-chart-fill: rgb(233 241 255 / 12%);
-  --ds-focus: #ffd166;
-  --ds-on-accent: #0a1f40;
-  --ds-field-line: #8fb0e0;
-  --ds-chart-grid: #8fb0e0;
-  --ds-meter-track-selected: #0a2a55;
-  --ds-green: #8ee6a8; --ds-green-bg: #0f3d3a;
-  --ds-amber: #ffd166; --ds-amber-bg: #3a3420;
-  --ds-grey: #e3ecfa; --ds-grey-bg: #1d4c88;
-  --ds-red: #ffab96; --ds-red-bg: #4a2630;
+  --re-brick: #a23a12;
+  --re-edge: #4a6ea6;
+  --re-grid-minor: #dfe8f6;
+  --re-grid-major: #cddaf0;
+  --re-input: #ffffff;
+  --re-callout: rgb(12 50 99 / 5%);
+  --ds-bg: #eef3fb;
+  --ds-surface: #ffffff;
+  --ds-fg: #0c2a55;
+  --ds-muted: #465d85;
+  --ds-line: #b9c9e3;
+  --ds-hover: rgb(12 50 99 / 6%);
+  --ds-selected: #dde7f7;
+  --ds-accent: #a23a12;
+  --ds-chart: #0c3263;
+  --ds-chart-fill: rgb(12 50 99 / 10%);
+  --ds-focus: #1257c9;
+  --ds-on-accent: #ffffff;
+  --ds-field-line: #5a7bb0;
+  --ds-chart-grid: #5a7bb0;
+  --ds-meter-track-selected: #ffffff;
   --ds-shadow: none;
   --ds-font: var(--font-space), var(--font-thai), "Segoe UI", sans-serif;
   --re-mono: var(--font-mono), var(--font-thai), ui-monospace, SFMono-Regular, Menlo, monospace;
-  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --re-brick: #f08a63;
+    --re-edge: #7f9fd0;
+    --re-grid-minor: #1b3e6c;
+    --re-grid-major: #294b76;
+    --re-input: #08224a;
+    --re-callout: rgb(255 255 255 / 5%);
+    --ds-bg: #0c3263;
+    --ds-surface: #0a2a55;
+    --ds-fg: #f3f7ff;
+    --ds-muted: #b7c8e6;
+    --ds-line: #3f679e;
+    --ds-hover: rgb(255 255 255 / 8%);
+    --ds-selected: #14427e;
+    --ds-accent: #ffb38a;
+    --ds-chart: #e9f1ff;
+    --ds-chart-fill: rgb(233 241 255 / 12%);
+    --ds-focus: #ffd166;
+    --ds-on-accent: #0a1f40;
+    --ds-field-line: #8fb0e0;
+    --ds-chart-grid: #8fb0e0;
+    --ds-meter-track-selected: #0a2a55;
+    --ds-green: #8ee6a8; --ds-green-bg: #0f3d3a;
+    --ds-amber: #ffd166; --ds-amber-bg: #3a3420;
+    --ds-grey: #e3ecfa; --ds-grey-bg: #1d4c88;
+    --ds-red: #ffab96; --ds-red-bg: #4a2630;
+  }
 }
 
 /* The drawing sheet: a minor grid every 16px and a major one every 80px. */
@@ -62,13 +96,13 @@
 /* Panels and tiles are outlined drawings, square-cornered, with no shadow. */
 .ds-panel, .ds-stat { border: 1.5px solid var(--re-edge); border-radius: 2px; }
 .ds-panel-head h2 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.ds-callout { border-radius: 2px; border-left: 3px solid var(--re-edge); background: rgb(255 255 255 / 5%); }
+.ds-callout { border-radius: 2px; border-left: 3px solid var(--re-edge); background: var(--re-callout); }
 .ds-row { border-radius: 2px; }
 .ds-row[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--re-brick); }
 .ds-meter { height: 6px; border-radius: 0; }
 .ds-meter span { border-radius: 0; }
 .ds-pill { border-radius: 2px; font-family: var(--re-mono); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
-.ds-input { border-radius: 2px; background: #08224a; }
+.ds-input { border-radius: 2px; background: var(--re-input); }
 .ds-range { accent-color: var(--re-brick); }
 .ds-button { border-radius: 2px; background: var(--re-brick); letter-spacing: .02em; }
 .ds-plain { border-radius: 2px; }
