@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_Thai } from "next/font/google";
+import { JetBrains_Mono, Noto_Sans_Thai, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
 
 // The font variable sits on <html>: the Dashboard shell tokens live on :root and read it from there.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Blueprint look (DESIGN.md): Space Grotesk for words, JetBrains Mono for the figures.
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space", subsets: ["latin"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 // Thai glyphs (the baht sign and the Thai words) come from a self-hosted Noto Sans Thai, not a system fallback.
 const notoThai = Noto_Sans_Thai({ variable: "--font-thai", subsets: ["thai", "latin"], display: "swap" });
 
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${notoThai.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoThai.variable}`}>
       <body>{children}</body>
     </html>
   );
