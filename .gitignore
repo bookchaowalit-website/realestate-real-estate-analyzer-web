@@ -7,3 +7,6 @@ out/
 .vercel
 *.tsbuildinfo
 /coverage
+
+# browser tests
+/test-results/
