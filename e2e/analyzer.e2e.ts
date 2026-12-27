@@ -15,9 +15,8 @@ async function settled(page: Page) {
 
 const STORAGE_KEY = "realestate-own-listings";
 const stats = (page: Page, name: string) => page.getByRole("list", { name: `${name} at a glance` });
-const ledger = (page: Page, label: string) =>
-  page.getByText(label, { exact: true }).locator("..");
-const row = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(name) });
+const ledger = (page: Page, label: string) => page.getByText(label, { exact: true }).locator("..");
+const row = (page: Page, name: string) => page.getByRole("button", { name: name });
 
 async function addListing(
   page: Page,
@@ -161,7 +160,9 @@ test("wrong or empty input is explained and nothing is added", async ({ page }) 
   await page.getByLabel("Floor area, m²").fill("35,5");
   await page.getByRole("button", { name: "Add listing", exact: true }).click();
   await expect(page.getByText("Enter a price of at least ฿100,000, digits only.")).toBeVisible();
-  await expect(page.getByText("Enter an area between 1 and 10,000 m², with a dot for decimals.")).toBeVisible();
+  await expect(
+    page.getByText("Enter an area between 1 and 10,000 m², with a dot for decimals."),
+  ).toBeVisible();
 
   await page.getByLabel("Asking price, ฿").fill("1,000,000");
   await page.getByLabel("Floor area, m²").fill("35.5");
@@ -210,7 +211,9 @@ test("damaged saved data is ignored; a full browser store is reported", async ({
   // 120,000 / 2,000,000 = 6.00%: it works for this visit.
   await expect(stats(page, "Unsaved Loft")).toContainText("6.00%");
   await expect(
-    page.getByText("This browser would not save your listings, so they last only until you leave the page."),
+    page.getByText(
+      "This browser would not save your listings, so they last only until you leave the page.",
+    ),
   ).toBeVisible();
   await settled(page);
 });
@@ -232,7 +235,9 @@ test("security headers, and a real 404 page", async ({ request }) => {
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
   });
-  expect(home.headers()["content-security-policy"]).toContain("frame-ancestors");
+  expect(home.headers()["content-security-policy"]).toBe(
+    "frame-ancestors 'self' https://bookchaowalit.com https://*.bookchaowalit.com",
+  );
   const missing = await request.get("/no-such-page");
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain("<h1");
