@@ -11,7 +11,7 @@ overrides the `--ds-*` tokens and the shapes for both themes (the shell's `color
 ## Fonts
 
 - **Space Grotesk** (words, headings) and **JetBrains Mono** (all figures: stat values, row values, inputs, pills),
-  both through `next/font/google` (self-hosted at build time).
+  both through `app/fonts.ts` (files in `public/fonts`).
 - **Noto Sans Thai** stays for the baht sign and Thai words.
 
 ## Palette and contrast
