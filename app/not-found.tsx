@@ -9,7 +9,7 @@ export default function NotFound() {
       <main id="main" tabIndex={-1} className="ds-main">
         <h1>Page not found</h1>
         <p>This page does not exist.</p>
-        <p><Link href="/">Back to the analyzer</Link></p>
+        <p><Link className="ds-back" href="/">Back to the analyzer</Link></p>
       </main>
       <DashFoot source="https://github.com/bookchaowalit-website/realestate-real-estate-analyzer-web" />
     </div>

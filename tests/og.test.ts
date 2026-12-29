@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { isShareableOrigin, OG_IMAGE, socialCard } from "../lib/social-card";
 import { metadata } from "../app/layout";
 
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "font", className: "font" }), Noto_Sans_Thai: () => ({ variable: "font-thai", className: "font-thai" }) }));
+vi.mock("next/font/google", () => ({ Space_Grotesk: () => ({ variable: "font", className: "font" }), JetBrains_Mono: () => ({ variable: "font-mono", className: "font-mono" }), Noto_Sans_Thai: () => ({ variable: "font-thai", className: "font-thai" }) }));
 
 describe("social card", () => {
   it("announces the 1200x630 card only for a public https origin", () => {

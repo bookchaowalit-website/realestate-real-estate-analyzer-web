@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./dashboard-shell.css";
+@import "./blueprint.css";
 
 html, body { margin: 0; background: var(--ds-bg); }
 
