@@ -6,7 +6,7 @@
 
 ## What it is
 
-A client-only calculator over four hard-coded sample listings (condo, townhouse, studio, shop-house).
+A client-only calculator over four hard-coded sample listings (condo, townhouse, studio, shop-house), plus listings the visitor adds.
 
 ## Who it is for
 
@@ -17,14 +17,15 @@ side by side.
 
 1. The index lists four sample records with their gross yield; selecting one shows price, rent, area, a field note
    and a yield bar.
-2. The down-payment slider (10-80% in 5% steps) updates initial cash, annual gross rent and payback before loans (initial cash ÷ annual gross rent; loan repayments are not counted, so payback with a loan is longer).
-3. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+2. The down-payment slider (10-80% in 1% steps, or typed) updates initial cash, annual gross rent and payback before loans (initial cash ÷ annual gross rent; loan repayments are not counted, so payback with a loan is longer).
+3. You can add your own listing (name, asking price, monthly rent, floor area) and remove it. It is kept in this
+   browser's localStorage.
+4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
-- You cannot enter your own property; there is no listing API, broker, mortgage or net-yield model, and no
-  investment recommendation.
-- No account, storage or sync; nothing survives a reload. No API route. No product analytics.
+- There is no listing API, broker, mortgage or net-yield model, and no investment recommendation.
+- No account or sync. No API route. No product analytics.
 
 ## Known limits
 
