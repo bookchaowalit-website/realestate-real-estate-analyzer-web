@@ -35,7 +35,7 @@ code and tests already hold; it adds no new promise. A named test checks the mai
 ### AC-04 Add and remove your own listing
 
 - **Given / when:** The visitor adds a listing with name, asking price, monthly rent and floor area.
-- **Then:** It is selected, marked as the visitor's own figures, and still there after a reload when the browser can save it and every figure is a normal number. The visitor can remove it.
+- **Then:** It is selected, marked as the visitor's own figures, and still there after a reload when the browser can save it. A price above ฿1,000,000,000,000 is refused. The visitor can remove it.
 - **Checked by:**
   - `e2e/analyzer.e2e.ts`: "add your own listing by keyboard: figures are exact, saved, then removed"
   - `tests/home.test.tsx`: "shows an empty state, then checks and adds a listing of your own"
@@ -53,7 +53,7 @@ code and tests already hold; it adds no new promise. A named test checks the mai
 ### AC-06 Damaged or full storage
 
 - **Given / when:** The saved listings are damaged, or the browser refuses to save.
-- **Then:** Saved entries without a text id and name and positive figures are ignored (one that reuses a sample's id is not caught), and the sample listings still work. A listing that cannot be saved stays until the visitor leaves the page or another tab saves, and the page says it would not save.
+- **Then:** Saved entries without a name, an id of their own and positive figures are ignored, and the sample listings still work. A listing that cannot be saved stays until the visitor leaves the page or another tab saves, and the page says it would not save.
 - **Checked by:**
   - `e2e/analyzer.e2e.ts`: "damaged saved data is ignored; a full browser store is reported"
   - `tests/home.test.tsx`: "keeps an added listing for the visit and says so when the browser will not save"

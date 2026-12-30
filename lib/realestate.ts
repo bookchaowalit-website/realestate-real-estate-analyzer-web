@@ -80,6 +80,9 @@ function amount(text: string): number {
   return valid ? Number(trimmed.replace(/[, ]/g, "")) : Number.NaN;
 }
 
+/** Far above any real listing, and small enough to be saved and read back exactly. */
+const MAX_PRICE = 1_000_000_000_000;
+
 export function validateDraft(draft: ListingDraft): DraftErrors {
   const errors: DraftErrors = {};
   const name = draft.name.trim();
@@ -88,6 +91,7 @@ export function validateDraft(draft: ListingDraft): DraftErrors {
   const price = amount(draft.price);
   if (!draft.price.trim()) errors.price = "Enter the asking price in baht.";
   else if (!(price >= 100_000)) errors.price = "Enter a price of at least ฿100,000, digits only.";
+  else if (price > MAX_PRICE) errors.price = "Enter a price of ฿1,000,000,000,000 or less.";
   const rent = amount(draft.rent);
   if (!draft.rent.trim()) errors.rent = "Enter the monthly rent in baht.";
   else if (!(rent > 0)) errors.rent = "Enter a monthly rent above ฿0, digits only.";
@@ -103,7 +107,7 @@ export function draftToListing(draft: ListingDraft, id: string): Listing {
   return { id, own: true, district: "Your listing", name: draft.name.trim(), type: "Added by you", price: amount(draft.price), rent: amount(draft.rent), area: amount(draft.area), note: "Figures you entered; kept only in this browser." };
 }
 
-/** Reads saved own listings, dropping anything malformed. */
+/** Reads saved own listings, dropping anything malformed and a second entry with the same id. */
 export function parseSaved(raw: string | null): Listing[] {
   if (!raw) return [];
   try {
@@ -111,8 +115,8 @@ export function parseSaved(raw: string | null): Listing[] {
     if (!Array.isArray(data)) return [];
     return data.filter((item): item is Listing => {
       const l = item as Listing;
-      return typeof l === "object" && l !== null && typeof l.id === "string" && typeof l.name === "string" && [l.price, l.rent, l.area].every((n) => typeof n === "number" && n > 0);
-    }).map((l) => ({ id: l.id, own: true, district: "Your listing", name: l.name.trim(), type: "Added by you", price: l.price, rent: l.rent, area: l.area, note: "Figures you entered; kept only in this browser." }));
+      return typeof l === "object" && l !== null && typeof l.id === "string" && typeof l.name === "string" && l.name.trim() !== "" && !listings.some((sample) => sample.id === l.id) && [l.price, l.rent, l.area].every((n) => Number.isFinite(n) && n > 0);
+    }).filter((l, i, all) => all.findIndex((other) => other.id === l.id) === i).map((l) => ({ id: l.id, own: true, district: "Your listing", name: l.name.trim(), type: "Added by you", price: l.price, rent: l.rent, area: l.area, note: "Figures you entered; kept only in this browser." }));
   } catch {
     return [];
   }
