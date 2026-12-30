@@ -89,6 +89,8 @@ describe("own listings", () => {
     expect(Object.keys(validateDraft(emptyDraft))).toEqual(["name", "price", "rent", "area"]);
     expect(validateDraft({ ...good, name: "x".repeat(61) }).name).toBe("Keep the name to 60 characters or fewer.");
     expect(validateDraft({ ...good, price: "50000" }).price).toContain("at least");
+    expect(validateDraft({ ...good, price: "9".repeat(400) }).price).toContain("or less");
+    expect(validateDraft({ ...good, price: "1000000000000" }).price).toBeUndefined();
     expect(validateDraft({ ...good, rent: "-5" }).rent).toContain("above ฿0");
     expect(validateDraft({ ...good, area: "20000" }).area).toContain("between");
   });
@@ -109,6 +111,11 @@ describe("own listings", () => {
     expect(parseSaved("{bad")).toEqual([]);
     expect(parseSaved("{}")).toEqual([]);
     expect(parseSaved(JSON.stringify([null, { id: "a", name: "A", price: 1, rent: 0, area: 1 }, { id: "b", name: "B", price: 900000, rent: 5000, area: 20 }])).map((l) => l.id)).toEqual(["b"]);
+  });
+
+  it("drops a saved entry with a blank name, or an id that a sample or an earlier entry has", () => {
+    const entry = { id: "own-1", name: "Mine", price: 900000, rent: 5000, area: 20 };
+    expect(parseSaved(JSON.stringify([entry, { ...entry, id: "own-2", name: "  " }, { ...entry, id: listings[0].id }, { ...entry, name: "Twin" }])).map((l) => l.id)).toEqual(["own-1"]);
   });
 
   it("keeps saved numbers exactly, including ones that do not round-trip as typed text", () => {
