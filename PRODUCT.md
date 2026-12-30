@@ -17,10 +17,10 @@ side by side.
 
 1. The index lists four sample records with their gross yield; selecting one shows price, rent, area, a field note
    and a yield bar.
-2. The down-payment slider (10-80% in 1% steps, or typed) updates initial cash, annual gross rent and payback before loans (initial cash ÷ annual gross rent; loan repayments are not counted, so payback with a loan is longer).
+2. The down-payment slider (10-80% in 1% steps, or typed) updates initial cash and payback before loans, next to the annual gross rent (initial cash ÷ annual gross rent; loan repayments are not counted, so payback with a loan is longer).
 3. You can add your own listing (name, asking price, monthly rent, floor area) and remove it. It is kept in this
-   browser's localStorage.
-4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+   browser's localStorage when the browser allows it.
+4. Front-end and server errors go to Sentry (no tracing; user and request fields are removed, free text is not searched) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
