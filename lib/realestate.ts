@@ -89,9 +89,12 @@ export function validateDraft(draft: ListingDraft): DraftErrors {
   if (!name) errors.name = "Enter a name, such as the building or street.";
   else if (name.length > 60) errors.name = "Keep the name to 60 characters or fewer.";
   const price = amount(draft.price);
+  // A tiny fraction over the limit is lost in the converted number, so the typed parts are checked too.
+  const [whole, fraction = ""] = draft.price.split(".");
+  const overLimit = price > MAX_PRICE || (amount(whole) === MAX_PRICE && /[1-9]/.test(fraction));
   if (!draft.price.trim()) errors.price = "Enter the asking price in baht.";
   else if (!(price >= 100_000)) errors.price = "Enter a price of at least ฿100,000, digits only.";
-  else if (price > MAX_PRICE) errors.price = "Enter a price of ฿1,000,000,000,000 or less.";
+  else if (overLimit) errors.price = `Enter a price of ฿${MAX_PRICE.toLocaleString("en-US")} or less.`;
   const rent = amount(draft.rent);
   if (!draft.rent.trim()) errors.rent = "Enter the monthly rent in baht.";
   else if (!(rent > 0)) errors.rent = "Enter a monthly rent above ฿0, digits only.";
@@ -107,16 +110,17 @@ export function draftToListing(draft: ListingDraft, id: string): Listing {
   return { id, own: true, district: "Your listing", name: draft.name.trim(), type: "Added by you", price: amount(draft.price), rent: amount(draft.rent), area: amount(draft.area), note: "Figures you entered; kept only in this browser." };
 }
 
-/** Reads saved own listings, dropping anything malformed and a second entry with the same id. */
+/** Reads saved own listings, dropping anything malformed, a blank id, and an id that a sample or an earlier entry has. */
 export function parseSaved(raw: string | null): Listing[] {
   if (!raw) return [];
   try {
     const data: unknown = JSON.parse(raw);
     if (!Array.isArray(data)) return [];
+    const taken = new Set(listings.map((sample) => sample.id));
     return data.filter((item): item is Listing => {
       const l = item as Listing;
-      return typeof l === "object" && l !== null && typeof l.id === "string" && typeof l.name === "string" && l.name.trim() !== "" && !listings.some((sample) => sample.id === l.id) && [l.price, l.rent, l.area].every((n) => Number.isFinite(n) && n > 0);
-    }).filter((l, i, all) => all.findIndex((other) => other.id === l.id) === i).map((l) => ({ id: l.id, own: true, district: "Your listing", name: l.name.trim(), type: "Added by you", price: l.price, rent: l.rent, area: l.area, note: "Figures you entered; kept only in this browser." }));
+      return typeof l === "object" && l !== null && typeof l.id === "string" && l.id.trim() !== "" && typeof l.name === "string" && l.name.trim() !== "" && [l.price, l.rent, l.area].every((n) => Number.isFinite(n) && n > 0);
+    }).filter((l) => !taken.has(l.id) && taken.add(l.id)).map((l) => ({ id: l.id, own: true, district: "Your listing", name: l.name.trim(), type: "Added by you", price: l.price, rent: l.rent, area: l.area, note: "Figures you entered; kept only in this browser." }));
   } catch {
     return [];
   }
