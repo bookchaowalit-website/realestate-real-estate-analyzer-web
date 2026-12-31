@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { computeMetrics, exactMoney, downPaymentAdjustment, draftToListing, emptyDraft, findListing, grossYield, isDownPayment, listings, money, parseSaved, snapDownPayment, validateDraft, yieldBarWidth } from "@/lib/realestate";
 
 describe("listings", () => {
@@ -118,7 +118,33 @@ describe("own listings", () => {
     expect(parseSaved(JSON.stringify([entry, { ...entry, id: "own-2", name: "  " }, { ...entry, id: listings[0].id }, { ...entry, name: "Twin" }])).map((l) => l.id)).toEqual(["own-1"]);
   });
 
-  it("keeps saved numbers exactly, including ones that do not round-trip as typed text", () => {
+  it("drops a saved entry with an empty or blank id", () => {
+    const entry = { id: "own-1", name: "Mine", price: 900000, rent: 5000, area: 20 };
+    expect(parseSaved(JSON.stringify([{ ...entry, id: "" }, { ...entry, id: "  " }, entry])).map((l) => l.id)).toEqual(["own-1"]);
+  });
+
+  it("checks for repeated ids without comparing every pair of entries", () => {
+    // Counts reads of the id instead of measuring time, so a slow machine cannot fail it.
+    const count = 1000;
+    let reads = 0;
+    const entries = Array.from({ length: count }, (_, i) => ({ get id() { reads += 1; return `own-${i}`; }, name: "Mine", price: 900000, rent: 5000, area: 20 }));
+    const parse = vi.spyOn(JSON, "parse").mockReturnValueOnce(entries);
+    try {
+      expect(parseSaved("[]")).toHaveLength(count);
+    } finally {
+      parse.mockRestore();
+    }
+    expect(reads).toBeLessThan(count * 20);
+  });
+
+  it("takes a price up to the limit and names the limit just above it", () => {
+    expect(validateDraft({ ...good, price: "1,000,000,000,000" })).toEqual({});
+    for (const over of ["1,000,000,000,000.01", "1,000,000,000,001"]) {
+      expect(validateDraft({ ...good, price: over }), over).toEqual({ price: "Enter a price of ฿1,000,000,000,000 or less." });
+    }
+  });
+
+  it("keeps saved numbers exactly,including ones that do not round-trip as typed text", () => {
     const [l] = parseSaved(JSON.stringify([{ id: "c", name: "C", price: 1e21, rent: 12.345, area: 0.5 }]));
     expect([l.price, l.rent, l.area]).toEqual([1e21, 12.345, 0.5]);
   });
