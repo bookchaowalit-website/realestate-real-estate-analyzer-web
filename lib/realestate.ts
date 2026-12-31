@@ -89,9 +89,12 @@ export function validateDraft(draft: ListingDraft): DraftErrors {
   if (!name) errors.name = "Enter a name, such as the building or street.";
   else if (name.length > 60) errors.name = "Keep the name to 60 characters or fewer.";
   const price = amount(draft.price);
+  // A tiny fraction over the limit is lost in the converted number, so the typed parts are checked too.
+  const [whole, fraction = ""] = draft.price.split(".");
+  const overLimit = price > MAX_PRICE || (amount(whole) === MAX_PRICE && /[1-9]/.test(fraction));
   if (!draft.price.trim()) errors.price = "Enter the asking price in baht.";
   else if (!(price >= 100_000)) errors.price = "Enter a price of at least ฿100,000, digits only.";
-  else if (price > MAX_PRICE) errors.price = `Enter a price of ฿${MAX_PRICE.toLocaleString("en-US")} or less.`;
+  else if (overLimit) errors.price = `Enter a price of ฿${MAX_PRICE.toLocaleString("en-US")} or less.`;
   const rent = amount(draft.rent);
   if (!draft.rent.trim()) errors.rent = "Enter the monthly rent in baht.";
   else if (!(rent > 0)) errors.rent = "Enter a monthly rent above ฿0, digits only.";

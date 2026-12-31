@@ -139,12 +139,13 @@ describe("own listings", () => {
 
   it("takes a price up to the limit and names the limit just above it", () => {
     expect(validateDraft({ ...good, price: "1,000,000,000,000" })).toEqual({});
-    for (const over of ["1,000,000,000,000.01", "1,000,000,000,001"]) {
+    expect(validateDraft({ ...good, price: "999,999,999,999.99999" })).toEqual({});
+    for (const over of ["1,000,000,000,000.00001", "1,000,000,000,000.01", "1,000,000,000,001"]) {
       expect(validateDraft({ ...good, price: over }), over).toEqual({ price: "Enter a price of ฿1,000,000,000,000 or less." });
     }
   });
 
-  it("keeps saved numbers exactly,including ones that do not round-trip as typed text", () => {
+  it("keeps saved numbers exactly, including ones that do not round-trip as typed text", () => {
     const [l] = parseSaved(JSON.stringify([{ id: "c", name: "C", price: 1e21, rent: 12.345, area: 0.5 }]));
     expect([l.price, l.rent, l.area]).toEqual([1e21, 12.345, 0.5]);
   });
